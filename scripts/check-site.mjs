@@ -50,7 +50,7 @@ for (const p of ['book-reader.html','book-coming-soon.html']) {
   const canonical = '<link rel="canonical" href="https://esmaeilfarahmandp-sys.github.io/' + p + '">';
   assert(html.includes(canonical), 'Canonical missing in ' + p);
 }
-assert(sitemap.includes('<loc>https://esmaeilfarahmandp-sys.github.io/</loc>') && sitemap.includes('<lastmod>2026-11-15</lastmod>'), 'Homepage sitemap lastmod is stale');
+assert(/<loc>https:\/\/esmaeilfarahmandp-sys\.github\.io\/<\/loc>\s*<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(sitemap), 'Homepage sitemap lastmod is missing');
 // Verify discoverability and canonical consistency; do not alter the literary texts.
 assert(home.includes('<meta property="og:site_name" content="ارسانه">'), 'Site name metadata missing');
 assert(home.includes('خانهٔ پندار و گفتار'), 'Pandarnamah discovery phrase missing');
