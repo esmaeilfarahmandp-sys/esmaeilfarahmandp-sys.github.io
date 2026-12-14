@@ -1,0 +1,9 @@
+html{color-scheme:dark;background:#0b1522;color:#f5eee0}
+body{margin:0;font:1.1rem/2.1 Tahoma,Arial,sans-serif}
+main{width:min(42rem,calc(100% - 2rem));margin:2rem auto 4rem}
+h1{font-size:clamp(1.5rem,5vw,2.4rem);line-height:1.55;color:#f2d293}
+a{color:#f3d9a8;text-underline-offset:.2em}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem}
+a:focus-visible{outline:2px solid #ffe4a8;outline-offset:3px}
+.source-text{white-space:pre-wrap;overflow-wrap:anywhere}
+article{margin-block:2rem}
