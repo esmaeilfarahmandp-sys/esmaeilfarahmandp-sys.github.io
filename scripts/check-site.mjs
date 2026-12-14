@@ -81,3 +81,12 @@ for (const [i, match] of pandarArticles.entries()) {
 }
 assert(home.includes('<details class="pandar-home-list">'), 'Homepage pandar disclosure missing');
 assert(read('sayings-book.html').includes('assets/pandar-reading.css'), 'Pandar cover stylesheet missing');
+
+// The ornamental frame must not stand in for the working page controls.
+for (const path of ['assets/arsaneh-poetry-book.css', 'assets/arsaneh-poetry-book.js', 'assets/arsaneh-book-frame.webp']) {
+  assert(fs.existsSync(path), 'Illustrated reader asset missing: ' + path);
+}
+assert(book.includes('src="assets/arsaneh-poetry-book.js"'), 'Illustrated reader script is not linked');
+for (const id of ['prev', 'next', 'pick', 'counter', 'spread']) {
+  assert.equal((book.match(new RegExp('id="' + id + '"', 'g')) || []).length, 1, 'Missing or duplicate reader control: ' + id);
+}
