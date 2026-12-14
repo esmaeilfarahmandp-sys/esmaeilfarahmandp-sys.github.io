@@ -3,7 +3,7 @@
 <title>پندارنامه و گفتارها | کتاب مصور اسماعیل فرحمند ـ ارسانه</title>
 <meta name="description" content="کتاب مصور پندارنامه و گفتارها در خانهٔ پندار و گفتار ارسانه؛ ورق زدن ۵۹ پند و اندیشهٔ اسماعیل فرحمند.">
 <link rel="canonical" href="https://esmaeilfarahmandp-sys.github.io/sayings-book.html">
-<meta name="author" content="اسماعیل فرحمند"><meta name="robots" content="index,follow"><meta property="og:type" content="book"><meta property="og:title" content="پندارنامه و گفتارها | اسماعیل فرحمند"><meta property="og:locale" content="fa_IR"><meta property="og:site_name" content="ارسانه"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"پندارنامه و گفتارها","author":{"@id":"https://esmaeilfarahmandp-sys.github.io/#author"},"inLanguage":"fa-IR","url":"https://esmaeilfarahmandp-sys.github.io/sayings-book.html"}</script><style>
+<meta name="author" content="اسماعیل فرحمند"><meta name="robots" content="index,follow"><meta property="og:type" content="book"><meta property="og:title" content="پندارنامه و گفتارها | اسماعیل فرحمند"><meta property="og:image" content="https://esmaeilfarahmandp-sys.github.io/assets/pandar-cover.jpg"><meta property="og:image:alt" content="شاخهٔ زیتون و تذهیب ظریف روی کاغذ عاجی"><meta property="og:locale" content="fa_IR"><meta property="og:site_name" content="ارسانه"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"پندارنامه و گفتارها","author":{"@id":"https://esmaeilfarahmandp-sys.github.io/#author"},"inLanguage":"fa-IR","url":"https://esmaeilfarahmandp-sys.github.io/sayings-book.html"}</script><style>
 :root{--gold:#d4a55d;--ink:#27323c;--cream:#f6e8c7}
 *{box-sizing:border-box}
 body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 50% 10%,#28465a,#071521 75%);color:#f9e7c1;font-family:Tahoma,"Noto Naskh Arabic",serif;display:flex;flex-direction:column;align-items:center}
@@ -71,9 +71,9 @@ header,.sub,.book,.controls{position:relative;z-index:1}
 @media(max-height:450px){.sub{display:none}.cover:after{display:none}.cover .emblem{font-size:30px}}
 
 @media(prefers-reduced-motion:no-preference){.page{animation:turn .32s ease-out}@keyframes turn{from{opacity:.5;transform:rotateY(-5deg)}to{opacity:1;transform:rotateY(0)}}}
-</style><link rel="alternate" type="application/rss+xml" title="تازه‌های ارسانه" href="feed.xml">
+</style><link rel="stylesheet" href="assets/pandar-reading.css"><link rel="alternate" type="application/rss+xml" title="تازه‌های ارسانه" href="feed.xml">
 <script src="assets/arsaneh-analytics.js" defer></script>
-</head><body>
+</head><body class="pandar-book">
 <header><a href="index.html">⌂ خانهٔ ارسانه</a><strong>پندارنامه و گفتارها</strong><a href="poems.html">دیوان اشعار ↗</a><a href="sayings-text.html">متن کامل پندها</a></header>
 <p class="sub">کتابی از اندیشه‌ها و گفتارهای اسماعیل فرحمند • نسخهٔ ورق‌زدنی</p>
 <main class="book" aria-label="کتاب پندار و گفتار">
@@ -94,7 +94,7 @@ const right=document.getElementById("right"),left=document.getElementById("left"
 const mobile=()=>window.matchMedia("(max-width:750px)").matches;
 let index=0;
 sayings.forEach((_,i)=>{const opt=document.createElement("option");opt.value=i+1;opt.textContent="پند "+fa(i+1);pick.append(opt)});
-function page(el,item){if(!item){el.innerHTML="";return}el.innerHTML=item.cover?'<div class="cover"><div class="emblem">✧ ☯ ✧</div><div class="orn">✧ ─── ✧</div><h1>پندارنامه و گفتارها</h1><p>اسماعیل فرحمند<br>مجموعهٔ ارسانه</p><div class="orn">✧ ─── ✧</div></div>':('<h2>پند '+fa(item.n)+'</h2><div class="prose">'+item.html.replace(/^<strong>[^<]*<\/strong><br>/,"")+'</div><small>اسماعیل فرحمند | ارسانه</small>');el.scrollTop=0}
+function page(el,item){if(!item){el.innerHTML="";return}el.innerHTML=item.cover?'<div class="cover"><h1>پندارنامه و گفتارها</h1><p>اسماعیل فرحمند<br>مجموعهٔ ارسانه</p></div>':('<h2>پند '+fa(item.n)+'</h2><div class="prose">'+item.html.replace(/^<strong>[^<]*<\/strong><br>/,"")+'</div><small>اسماعیل فرحمند | ارسانه</small>');el.scrollTop=0}
 function render(){const m=mobile();index=Math.max(0,Math.min(index,items.length-1));if(!m)index=Math.floor(index/2)*2;page(right,items[index]);page(left,m?null:items[index+1]);counter.textContent=fa(index+1)+" / "+fa(items.length);document.getElementById("prev").disabled=index===0;document.getElementById("next").disabled=index+(m?1:2)>=items.length;pick.value=String(Math.min(items.length-1,Math.max(1,index)));left.hidden=m}
 document.getElementById("next").onclick=()=>{index+=mobile()?1:2;render()};
 document.getElementById("prev").onclick=()=>{index-=mobile()?1:2;render()};

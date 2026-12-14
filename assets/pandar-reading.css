@@ -1,0 +1,23 @@
+.pandar-home-list{margin-block:1.5rem}
+.pandar-home-list summary,.pandar-reading summary{cursor:pointer;min-height:44px;align-content:center}
+.pandar-reading{background:#182431;color:#fff4de}
+.pandar-reading main{box-sizing:border-box;width:min(100%,48rem);padding:clamp(1rem,4vw,2.4rem);margin-inline:auto}
+.pandar-reading h1{font-size:clamp(1.55rem,4vw,2.65rem);line-height:1.5}
+.pandar-reading .pandar-tools{display:grid;gap:.45rem;margin-block:1.25rem}
+.pandar-reading .pandar-search:not([hidden]){display:grid;gap:.35rem}
+.pandar-reading label{font-weight:bold}
+.pandar-reading input{box-sizing:border-box;width:100%;min-height:44px;padding:.55rem .8rem;font:inherit;color:#2b2118;background:#fff8e9;border:1px solid #aa8a5e;border-radius:.5rem}
+.pandar-reading #pandar-status{margin:0;color:#ead8ba}
+.pandar-reading #pandar-status:empty{display:none}
+.pandar-reading details{border-block-end:1px solid #846d54}
+.pandar-reading details nav{padding:.35rem 0 1rem}
+.pandar-reading details nav a{display:inline-block;min-height:44px;padding-inline:.35rem;align-content:center}
+.pandar-reading article{background:#fff6e2;color:#292016;border:1px solid #ad8c62;border-radius:.7rem;box-shadow:none;padding:clamp(1rem,4vw,2rem);margin-block:1rem}
+.pandar-reading article h2{color:#694829;font-size:1rem;margin:0 0 .75rem;padding:0;border:0}
+.pandar-reading .content{font-size:clamp(1.0625rem,1rem + .35vw,1.25rem);line-height:2.08;text-align:start;overflow-wrap:anywhere;max-inline-size:65ch}
+.pandar-reading a.pandar-permalink{display:inline-flex;align-items:center;min-height:44px;margin-block-start:.45rem;font-size:.88rem;color:#694829}
+.pandar-reading :focus-visible,.pandar-home-list summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.pandar-book .cover{background:#efe2c8 url("pandar-cover.jpg") center/cover no-repeat;color:#322218;border:1px solid #957755;box-sizing:border-box;box-shadow:none}
+.pandar-book .cover h1,.pandar-book .cover p{background:#fff6e7ed;color:#3b2b1d;border-radius:.35rem;padding:.3em .6em;position:relative;z-index:1}
+.pandar-book .cover:after,.pandar-book .cover:before{display:none}
+@media (max-width:480px){.pandar-reading main{padding:.85rem}.pandar-reading article{padding:.95rem}}

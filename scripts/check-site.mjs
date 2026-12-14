@@ -66,3 +66,18 @@ const feed = read('feed.xml');
 assert(feed.includes(`#poem-${poems.length}`), 'RSS latest poem is stale');
 assert(read('book-preview.html').includes('اسماعیل فرحمند'), 'Author name typo in preview');
 console.log(`PASS: ${poems.length} poems, SEO index, accessible text, analytics hook, and sitemap validated.`);
+
+// Both reading modes must display the same full, numbered collection.
+const pandarSource = read('assets/arsaneh-sayings-data.js');
+const pandarItems = JSON.parse(pandarSource.replace(/^window\.ARSANEH_SAYINGS=/, '').replace(/;\s*$/, ''));
+const pandarPage = read('sayings-text.html');
+const pandarArticles = [...pandarPage.matchAll(/<article id="pand-(\d+)"><h2>[^<]+<\/h2><div class="content">([\s\S]*?)<\/div><a class="pandar-permalink" href="#pand-(\d+)"/g)];
+assert.equal(pandarArticles.length, pandarItems.length, 'Number of visible pandar entries differs from source');
+for (const [i, match] of pandarArticles.entries()) {
+  const num = String(i + 1);
+  assert.equal(match[1], num, 'Pandar order or identifier changed');
+  assert.equal(match[3], num, 'Pandar permalink points to the wrong text');
+  assert.equal(match[2], pandarItems[i].replace(/^<strong>[^<]*<\/strong><br>/, ''), 'Pandar text or line breaks differ: ' + num);
+}
+assert(home.includes('<details class="pandar-home-list">'), 'Homepage pandar disclosure missing');
+assert(read('sayings-book.html').includes('assets/pandar-reading.css'), 'Pandar cover stylesheet missing');
