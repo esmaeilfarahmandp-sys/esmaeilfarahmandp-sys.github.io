@@ -21,3 +21,13 @@
 .pandar-book .cover h1,.pandar-book .cover p{background:#fff6e7ed;color:#3b2b1d;border-radius:.35rem;padding:.3em .6em;position:relative;z-index:1}
 .pandar-book .cover:after,.pandar-book .cover:before{display:none}
 @media (max-width:480px){.pandar-reading main{padding:.85rem}.pandar-reading article{padding:.95rem}}
+
+/* Keep both illustrated corners visible inside the tall mobile cover. */
+@media (max-width:750px){
+  .pandar-book .cover{
+    background-color:#f1ddba;
+    background-size:contain;
+    background-position:center;
+    background-repeat:no-repeat;
+  }
+}
