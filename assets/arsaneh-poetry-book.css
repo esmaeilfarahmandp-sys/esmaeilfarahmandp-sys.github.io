@@ -1,0 +1,52 @@
+:root {
+  color-scheme: dark;
+  --gold:#e4c487;
+  --ink:#38271c;
+  --paper:#f8eaca;
+  --deep:#0a1422;
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; color:#f6e8cb; background:radial-gradient(ellipse at 50% 0%,#233448,var(--deep) 68%); font-family:Tahoma,"Noto Naskh Arabic",serif }
+a { color:var(--gold); text-underline-offset:.2em }
+:focus-visible { outline:2px solid #d09337; outline-offset:3px }
+.mast { max-width:76rem; margin:auto; padding:.7rem 1rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.3rem 1rem }
+.mast h1 { margin:.3rem 0; font-size:clamp(1.05rem,3vw,1.8rem) }
+.reader { max-width:76rem; margin:auto auto 1.5rem; padding:0 clamp(.55rem,2vw,1.4rem) }
+.controls { display:grid; grid-template-columns:auto minmax(0,22rem) auto; align-items:end; justify-content:center; gap:.4rem .8rem; margin:0 auto .7rem }
+.controls button,.controls select { min-height:44px; border:1px solid #ac8554; border-radius:.5rem; background:#142235; color:#f7e5bf; font:inherit }
+.controls button { padding:.35rem .7rem; cursor:pointer }
+.controls button:disabled { opacity:.48; cursor:default }
+.controls select { width:100%; min-width:0; padding:.3rem .5rem; margin-top:.15rem }
+.picker { min-width:0; font-size:.86rem }
+#counter { margin:0; grid-column:1/-1; text-align:center; font-size:.88rem; color:#eed8af }
+.binding { background:#221b22 url("arsaneh-book-frame.webp") center/cover no-repeat; padding:clamp(.65rem,2.2vw,1.7rem); border:2px solid #977345; outline:1px solid #523d30; outline-offset:-6px; border-radius:.7rem; box-shadow:0 12px 30px #0007 }
+.spread { position:relative; isolation:isolate; display:grid; direction:ltr; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; min-height:30rem; height:clamp(32rem,72svh,51rem); perspective:1500px; touch-action:pan-y }
+.paper,.leaf-face { position:relative; min-width:0; min-height:0; display:flex; flex-direction:column; direction:rtl; margin:0; padding:clamp(1.05rem,4vw,3rem); color:var(--ink); background:radial-gradient(ellipse at 50% 40%,#fff5dc,#f4e3bf 85%); box-shadow:inset 0 0 0 1px #b89a6f }
+.paper.right { grid-column:2; grid-row:1; border-radius:0 .45rem .45rem 0; background-image:linear-gradient(to right,#80604640,transparent 11%),radial-gradient(ellipse at 50% 40%,#fff5dc,#f4e3bf 85%) }
+.paper.left { grid-column:1; grid-row:1; border-radius:.45rem 0 0 .45rem; background-image:linear-gradient(to left,#80604640,transparent 11%),radial-gradient(ellipse at 50% 40%,#fff5dc,#f4e3bf 85%) }
+.spread::after { content:""; position:absolute; pointer-events:none; z-index:2; top:0; bottom:0; width:12px; left:calc(50% - 6px); background:linear-gradient(90deg,transparent,#61432c40,transparent) }
+.paper h2,.leaf-face h2 { font-size:clamp(1.05rem,2vw,1.55rem); line-height:1.55; margin:0 0 .85rem; text-align:center }
+.poem { white-space:pre-wrap; overflow-wrap:anywhere; overflow:auto; min-height:0; line-height:1.9; font-size:clamp(1rem,1.5vw,1.22rem); text-align:center; scrollbar-color:#a88b65 transparent; border-radius:.25rem; touch-action:pan-y }
+.leaf { position:absolute; z-index:5; pointer-events:none; transform-style:preserve-3d; transform:rotateY(0deg) }
+.leaf-face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; overflow:hidden; border-radius:.25rem; box-shadow:inset 0 0 1rem #a5865030,0 .2rem .7rem #190c1250 }
+.leaf-face.back { transform:rotateY(180deg); background:radial-gradient(ellipse,#fff5dc,#ebd6ac) }
+.leaf-face .poem { overflow:hidden }
+.hint { color:#ecd6ac; text-align:center; font-size:.88rem }
+@media (max-width:760px) {
+  .mast { padding:.6rem .65rem; font-size:.85rem }
+  .mast h1 { order:-1; width:100%; margin:.1rem 0 }
+  .controls { gap:.3rem .4rem; grid-template-columns:auto minmax(0,1fr) auto; justify-content:stretch; font-size:.8rem }
+  .controls button { padding:.35rem .42rem }
+  .binding { padding:.5rem; overflow:hidden }
+  .spread { grid-template-columns:minmax(0,1fr); min-height:28rem; height:clamp(30rem,70svh,44rem) }
+  .paper.right { grid-column:1; border-radius:.38rem }
+  .spread::after { display:none }
+  .paper,.leaf-face { padding:1.05rem .85rem }
+  .paper h2,.leaf-face h2 { margin-bottom:.55rem }
+  .poem { font-size:1.05rem }
+}
+@media (prefers-reduced-motion:reduce) { .leaf { display:none } }
+/* Keep the original gilded side ornament, but mask its baked labels at the top and bottom. */
+.binding { background-image:linear-gradient(to bottom,#24202a 0 2rem,transparent 2rem calc(100% - 2rem),#24202a calc(100% - 2rem)),url("arsaneh-book-frame.webp") }
+.leaf-face::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(to left,#6a4e2c29,transparent 22%,transparent 84%,#fff5dc4d); border-radius:inherit }
