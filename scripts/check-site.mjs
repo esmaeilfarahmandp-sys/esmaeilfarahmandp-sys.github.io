@@ -90,3 +90,13 @@ assert(book.includes('src="assets/arsaneh-poetry-book.js"'), 'Illustrated reader
 for (const id of ['prev', 'next', 'pick', 'counter', 'spread']) {
   assert.equal((book.match(new RegExp('id="' + id + '"', 'g')) || []).length, 1, 'Missing or duplicate reader control: ' + id);
 }
+
+const novelReader = read('book-reader.html');
+assert(novelReader.includes('src="assets/arsaneh-novel-reader.js"'), 'Online chapter reader script missing');
+assert(!fs.existsSync('book-text/chapter-01.txt'), 'Standalone text editions must not be published');
+for (let n = 1; n <= 10; n++) {
+  const section = 'chapter-' + String(n).padStart(2, '0');
+  assert(!fs.existsSync('book-text/' + section + '.txt'), 'Standalone TXT still present: ' + section);
+  assert(read('book/chapters/' + section + '.html').includes('class="source-text"'), 'Online chapter body missing: ' + section);
+}
+assert(novelReader.includes('disabled aria-describedby="book-download-status"'), 'Literary checkout must remain disabled until configured');
