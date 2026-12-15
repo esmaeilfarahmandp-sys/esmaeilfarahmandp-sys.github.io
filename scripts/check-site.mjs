@@ -92,10 +92,14 @@ for (const id of ['prev', 'next', 'pick', 'counter', 'spread']) {
 }
 
 const novelReader = read('book-reader.html');
-assert(novelReader.includes('src="assets/arsaneh-novel-reader.js"'), 'Online chapter reader script missing');
+assert(/src="assets\/arsaneh-novel-reader\.js(?:\?v=\d+)?"/.test(novelReader), 'Online chapter reader script missing');
 assert(!fs.existsSync('book-text/chapter-01.txt'), 'Standalone text editions must not be published');
-for (let n = 1; n <= 10; n++) {
+const chapters = [...novelReader.matchAll(/data-ch="(\d+)"/g)].map(m => Number(m[1]));
+assert(chapters.length >= 11, 'Published novel chapters are missing');
+for (const [i, n] of chapters.entries()) {
+  assert.equal(n, i + 1, 'Novel chapters are not consecutive');
   const section = 'chapter-' + String(n).padStart(2, '0');
+  assert(novelReader.includes('/book/chapters/' + section + '.html'), 'Standalone chapter missing from reader index');
   assert(!fs.existsSync('book-text/' + section + '.txt'), 'Standalone TXT still present: ' + section);
   assert(read('book/chapters/' + section + '.html').includes('class="source-text"'), 'Online chapter body missing: ' + section);
 }

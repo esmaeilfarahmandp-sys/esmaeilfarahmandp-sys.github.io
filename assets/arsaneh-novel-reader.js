@@ -3,8 +3,9 @@
   let current = 1;
   let request = 0;
   let activeFetch;
-  const labels = ['', 'من هستم، نیستم', 'از عشق تا آگاهی', 'عهد سرنوشت', 'وسوسه و اختیار', 'در کشاکش وسوسه', 'نقاب‌های وسوسه', 'بذر بدگمانی', 'میان خشم و یقین', 'آنچه شنیده شد، آنچه گذشت', 'آن‌سوی صدا'];
-  const numbers = ['', 'اول', 'دوم', 'سوم', 'چهارم', 'پنجم', 'ششم', 'هفتم', 'هشتم', 'نهم', 'دهم'];
+  const labels = ['', 'من هستم، نیستم', 'از عشق تا آگاهی', 'عهد سرنوشت', 'وسوسه و اختیار', 'در کشاکش وسوسه', 'نقاب‌های وسوسه', 'بذر بدگمانی', 'میان خشم و یقین', 'آنچه شنیده شد، آنچه گذشت', 'آن‌سوی صدا', 'یک روز معمولی'];
+  const numbers = ['', 'اول', 'دوم', 'سوم', 'چهارم', 'پنجم', 'ششم', 'هفتم', 'هشتم', 'نهم', 'دهم', 'یازدهم'];
+  const lastChapter = labels.length - 1;
   const content = document.getElementById('content');
   const heading = document.getElementById('heading');
   const prev = document.getElementById('prev');
@@ -40,7 +41,7 @@
     content.replaceChildren(frag);
   }
   async function load(n) {
-    if (!Number.isInteger(n) || n < 1 || n > 10) return;
+    if (!Number.isInteger(n) || n < 1 || n > lastChapter) return;
     current = n;
     activeFetch?.abort();
     activeFetch = new AbortController();
@@ -55,7 +56,7 @@
     heading.textContent = 'فصل ' + numbers[n] + ' | ' + labels[n];
     content.replaceChildren(paragraph('در حال بارگذاری…'));
     prev.disabled = n === 1;
-    next.disabled = n === 10;
+    next.disabled = n === lastChapter;
     content.setAttribute('aria-busy','true');
     try {
       const response = await fetch(path, {signal:activeFetch.signal});
@@ -86,7 +87,10 @@
   tabs.forEach(b => b.addEventListener('click', () => load(Number(b.dataset.ch))));
   prev.addEventListener('click', () => navigate(current-1));
   next.addEventListener('click', () => navigate(current+1));
-  const fromHash = () => load(Number(/^#chapter-(10|[1-9])$/.exec(location.hash)?.[1] || 1));
+  const fromHash = () => {
+    const n = Number(/^#chapter-([1-9]\d*)$/.exec(location.hash)?.[1]);
+    load(n >= 1 && n <= lastChapter ? n : 1);
+  };
   window.addEventListener('hashchange', fromHash);
   fromHash();
 })();
