@@ -95,7 +95,7 @@ const novelReader = read('book-reader.html');
 assert(/src="assets\/arsaneh-novel-reader\.js(?:\?v=\d+)?"/.test(novelReader), 'Online chapter reader script missing');
 assert(!fs.existsSync('book-text/chapter-01.txt'), 'Standalone text editions must not be published');
 const chapters = [...novelReader.matchAll(/data-ch="(\d+)"/g)].map(m => Number(m[1]));
-assert(chapters.length >= 12, 'Published novel chapters are missing');
+assert(chapters.length >= 13, 'Published novel chapters are missing');
 for (const [i, n] of chapters.entries()) {
   assert.equal(n, i + 1, 'Novel chapters are not consecutive');
   const section = 'chapter-' + String(n).padStart(2, '0');
