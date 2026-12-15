@@ -29,7 +29,7 @@ function checkStructuredList(html, path) {
 }
 checkStructuredList(book, 'poems.html');
 checkStructuredList(text, 'poems-text.html');
-assert(book.includes('src="assets/arsaneh-poems-data.js"'), 'Illustrated book is not reading the approved poem data');
+assert(/src="assets\/arsaneh-poems-data\.js(?:\?v=\d+)?"/.test(book), 'Illustrated book is not reading the approved poem data');
 assert(home.includes('href="privacy.html"'), 'Home privacy link missing');
 
 for (const page of ['index.html', 'poems-text.html', 'poems.html', 'sayings-text.html', 'sayings-book.html', 'book-preview.html']) {
