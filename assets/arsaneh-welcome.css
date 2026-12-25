@@ -12,3 +12,16 @@
 #ars-share-status:empty { display:none }
 .ars-welcome textarea { display:block; width:100%; font:inherit; margin-block-start:.4rem }
 @media (max-width:700px){.ars-welcome{grid-template-columns:1fr}}
+
+/* Latest approved works: compact, responsive links without scripts or signup. */
+.ars-latest { color:var(--ink); scroll-margin-top:1rem }
+.ars-latest-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem }
+.ars-latest-card { display:flex; flex-direction:column; gap:.3rem; padding:1.15rem 1.35rem; min-width:0; color:var(--cream); background:var(--navy-2); border:1px solid var(--gold); border-radius:1rem; text-decoration:none; box-shadow:var(--shadow); overflow-wrap:anywhere; }
+.ars-latest-card span { font-size:.95rem; color:#edce95 }
+.ars-latest-card strong { font-size:clamp(1.05rem,2.1vw,1.35rem); line-height:1.8 }
+.ars-latest-card:hover strong,.ars-latest-card:focus-visible strong { text-decoration:underline; text-underline-offset:.2em }
+.ars-latest-card:focus-visible { outline:3px solid var(--gold-dark); outline-offset:3px }
+.ars-latest-follow { font-size:.9rem; color:#4e5864; margin:.8rem 0 0 }
+.ars-latest-follow a { color:#173a5c; text-underline-offset:.2em; font-weight:700 }
+.ars-latest-follow span { margin-inline-start:.5rem }
+@media (max-width:700px){.ars-latest-grid{grid-template-columns:1fr}}
