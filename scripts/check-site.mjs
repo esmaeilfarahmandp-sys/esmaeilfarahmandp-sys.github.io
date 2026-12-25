@@ -91,6 +91,11 @@ for (const id of ['prev', 'next', 'pick', 'counter', 'spread']) {
   assert.equal((book.match(new RegExp('id="' + id + '"', 'g')) || []).length, 1, 'Missing or duplicate reader control: ' + id);
 }
 
+const checkHook = path => {
+  const html = read(path);
+  assert.equal((html.match(/<script[^>]+src="\/?assets\/arsaneh-analytics\.js"[^>]*><\/script>/g) || []).length, 1, 'Analytics hook missing or duplicated: ' + path);
+};
+for(const p of ['book-reader.html', 'book-coming-soon.html', ...fs.readdirSync('poems').filter(p=>p.endsWith('.html')).map(p=>'poems/'+p)]) checkHook(p);
 const novelReader = read('book-reader.html');
 assert(/src="assets\/arsaneh-novel-reader\.js(?:\?v=\d+)?"/.test(novelReader), 'Online chapter reader script missing');
 assert(!fs.existsSync('book-text/chapter-01.txt'), 'Standalone text editions must not be published');
@@ -102,5 +107,21 @@ for (const [i, n] of chapters.entries()) {
   assert(novelReader.includes('/book/chapters/' + section + '.html'), 'Standalone chapter missing from reader index');
   assert(!fs.existsSync('book-text/' + section + '.txt'), 'Standalone TXT still present: ' + section);
   assert(read('book/chapters/' + section + '.html').includes('class="source-text"'), 'Online chapter body missing: ' + section);
+  const path = '/book/chapters/' + section + '.html';
+  const page = read(path.slice(1));
+  assert(page.includes('class="source-text">نویسنده: اسماعیل فرحمند'), 'Author credit mismatch: ' + section);
+  checkHook(path.slice(1));
+  assert(sitemap.includes('<loc>https://esmaeilfarahmandp-sys.github.io' + path + '</loc>'), 'Chapter missing from sitemap: ' + section);
+  const related = page.match(/<nav aria-label="ادامهٔ مطالعه">([\s\S]*?)<\/nav>/)?.[1] || '';
+  const chapterPath = num => '/book/chapters/chapter-' + String(num).padStart(2, '0') + '.html';
+  const expected = [...(n>1?[chapterPath(n-1)]:[]),...(n<chapters.length?[chapterPath(n+1)]:[])];
+  const actual = [...related.matchAll(/href="(\/book\/chapters\/chapter-\d+\.html)"/g)].map(m=>m[1]);
+  assert.deepEqual(actual, expected, 'Chapter navigation mismatch: '+section);
 }
 assert(novelReader.includes('disabled aria-describedby="book-download-status"'), 'Literary checkout must remain disabled until configured');
+
+const latestChapter = 'book/chapters/chapter-' + String(chapters.length).padStart(2,'0') + '.html';
+assert(home.includes('id="latest-poem" href="poems-text.html#poem-' + poems.length + '"'), 'Homepage latest poem is stale');
+assert(home.includes('id="latest-chapter" href="' + latestChapter + '"'), 'Homepage latest chapter is stale');
+assert(feed.includes('/'+latestChapter+'</guid>'), 'RSS latest chapter is stale');
+console.log('PASS: chapter discovery, adjacent navigation, confirmed author credit, reading-route analytics, and latest links.');
