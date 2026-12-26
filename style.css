@@ -204,11 +204,44 @@ a { color: inherit; }
 
 .about {
   display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  gap: 44px;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-areas: "heading heading" "copy portrait";
+  column-gap: 44px;
+  row-gap: 18px;
   align-items: start;
 }
-.about p { color: var(--muted); }
+.about-heading { grid-area: heading; }
+.about-heading h2 { margin-bottom: 0; }
+.about-copy { grid-area: copy; min-width: 0; }
+.about-copy p { color: var(--muted); }
+.about-copy p:first-child { margin-top: 0; }
+.about-copy .quote { margin-top: 26px; }
+.author-portrait {
+  grid-area: portrait;
+  margin: 0;
+  width: min(100%, 340px);
+  justify-self: center;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.author-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--navy);
+}
+.author-portrait figcaption {
+  display: grid;
+  gap: 3px;
+  padding: 14px 18px;
+  text-align: center;
+  color: var(--navy);
+}
+.author-portrait figcaption strong { font-size: 1.12rem; }
+.author-portrait figcaption span { font-size: .9rem; color: var(--muted); }
 .quote {
   margin: 0;
   padding: 32px;
@@ -233,7 +266,8 @@ footer { padding: 30px 0; background: var(--navy); color: #d8dee7; }
   .section { padding: 68px 0; }
   .cards,
   .poem-grid,
-  .about { grid-template-columns: 1fr; }
+  .about { grid-template-columns: 1fr; grid-template-areas: "heading" "portrait" "copy"; gap: 25px; }
+  .author-portrait { width: min(100%, 300px); }
 }
 
 @media (max-width: 480px) {
