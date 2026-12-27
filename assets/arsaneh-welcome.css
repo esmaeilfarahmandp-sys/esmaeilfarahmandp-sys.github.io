@@ -15,7 +15,7 @@
 
 /* Latest approved works: compact, responsive links without scripts or signup. */
 .ars-latest { color:var(--ink); scroll-margin-top:1rem }
-.ars-latest-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem }
+.ars-latest-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem }
 .ars-latest-card { display:flex; flex-direction:column; gap:.3rem; padding:1.15rem 1.35rem; min-width:0; color:var(--cream); background:var(--navy-2); border:1px solid var(--gold); border-radius:1rem; text-decoration:none; box-shadow:var(--shadow); overflow-wrap:anywhere; }
 .ars-latest-card span { font-size:.95rem; color:#edce95 }
 .ars-latest-card strong { font-size:clamp(1.05rem,2.1vw,1.35rem); line-height:1.8 }
