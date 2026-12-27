@@ -1,6 +1,6 @@
 # ارسانه — دیوان شعر، پندار و گفتار اسماعیل فرحمند
 
-وب‌سایت رسمی آثار اسماعیل فرحمند با ۴۳ شعر تأییدشده و ۵۹ پند و گفتار.
+وب‌سایت رسمی آثار اسماعیل فرحمند با ۴۳ شعر تأییدشده و ۸۰ پند و گفتار.
 
 **نشانی سایت:** https://esmaeilfarahmandp-sys.github.io/
 
@@ -8,7 +8,7 @@
 - `index.html`: صفحهٔ اصلی
 - `poems.html`: دیوان مصور با ورق‌زدن صفحات
 - `poems-text.html`: متن کامل و قابل جست‌وجوی ۴۳ شعر
-- `sayings-book.html` و `sayings-text.html`: ۵۹ پند و گفتار
+- `sayings-book.html` و `sayings-text.html`: ۸۰ پند و گفتار
 - `sitemap.xml` و `feed.xml`: نقشهٔ سایت و خوراک مطالب
 - `book-reader.html` و `book-coming-soon.html`: مطالعهٔ رمان و صفحهٔ معرفی آن
 - `privacy.html`: توضیح حریم خصوصی

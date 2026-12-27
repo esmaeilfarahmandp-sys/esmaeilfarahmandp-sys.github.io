@@ -79,6 +79,22 @@ for (const [i, match] of pandarArticles.entries()) {
   assert.equal(match[3], num, 'Pandar permalink points to the wrong text');
   assert.equal(match[2], pandarItems[i].replace(/^<strong>[^<]*<\/strong><br>/, ''), 'Pandar text or line breaks differ: ' + num);
 }
+assert(pandarItems.length >= 80, 'Published pandar entries are missing');
+const pandarHomeItems = [...home.matchAll(/<blockquote(?: id="pand-\d+")?>((?:<strong>[۰-۹]+\.<\/strong>)[\s\S]*?)<\/blockquote>/g)].map(m=>m[1]);
+assert.deepEqual(pandarHomeItems,pandarItems,'Homepage pandar texts differ from approved data');
+const referenceSource=read('assets/arsaneh-sayings-references.js');
+const pandarReferences=JSON.parse(referenceSource.split('window.ARSANEH_SAYINGS_REFERENCES=')[1].replace(/;\s*$/, ''));
+const pandarArticleMap=new Map([...pandarPage.matchAll(/<article id="pand-(\d+)">([\s\S]*?)<\/article>/g)].map(m=>[m[1],m[2]]));
+for(const [n,block] of Object.entries(pandarReferences)){
+  assert(pandarArticleMap.get(n)?.includes(block),'Reading references differ on pandar '+n);
+  assert(block.includes('<summary>برای مطالعهٔ بیشتر</summary>'),'Reference disclosure missing on pandar '+n);
+  assert(![...block.matchAll(/<a href="([^"]+)"/g)].some(m=>!m[1].startsWith('https://')),'Non-HTTPS study source');
+}
+assert(pandarReferences['74'].includes('www.who.int/news-room/questions-and-answers/item/suicide'),'WHO reference missing from pandar 74');
+assert(pandarReferences['74'].includes('my.clevelandclinic.org/health/articles/24332-masturbation'),'Cleveland Clinic reference missing from pandar 74');
+assert(read('sayings-book.html').includes('assets/arsaneh-sayings-references.js'),'Illustrated study references missing');
+assert(home.includes('id="latest-pandar" href="sayings-text.html#pand-60"'),'Latest pandar link missing');
+assert(feed.includes('sayings-text.html#pand-60</guid>'),'RSS new pandar group missing');
 assert(home.includes('<details class="pandar-home-list">'), 'Homepage pandar disclosure missing');
 assert(read('sayings-book.html').includes('assets/pandar-reading.css'), 'Pandar cover stylesheet missing');
 

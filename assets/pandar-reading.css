@@ -31,3 +31,16 @@
     background-repeat:no-repeat;
   }
 }
+
+/* Supplementary reading is visually separate from the author's text. */
+.pandar-references {margin-block: .8rem 1rem; border: 1px solid #aa8758; border-radius: .55rem; background: #fff8e9; color:#38291c; text-align:start; overflow-wrap:anywhere; font-size:clamp(.85rem,.8rem + .25vw,1rem); line-height:1.75;}
+.pandar-references summary {padding:.45rem .7rem; min-height:44px; cursor:pointer; font-weight:700; color:#68451e; align-content:center;}
+.pandar-references summary:focus-visible,.pandar-references a:focus-visible {outline:2px solid #68451e;outline-offset:2px}
+.pandar-ref-body {padding:0 .7rem .65rem}
+.pandar-ref-body ul {margin:0;padding-inline-start:1.2rem}
+.pandar-ref-body li {padding-block:.3rem}
+.pandar-ref-body a {color:#18556b;text-decoration:underline;text-underline-offset:.18em;display:inline-block;padding-block:.3rem}
+.pandar-ref-body p {margin:.3rem 0 .45rem;font-size:.9em}
+.pandar-invitation {font-size:clamp(.9rem,.85rem + .25vw,1.05rem);border-inline-start:3px solid #98703d;padding-inline-start:.6rem;line-height:1.9;margin-block:1rem;color:#52402a}
+/* The footer ornament follows long text and expanded resources instead of obscuring them. */
+.pandar-book .page:not(:has(.cover)):after {position:static;display:block;margin-block:1.25rem 0;line-height:1;text-align:center;pointer-events:none}
