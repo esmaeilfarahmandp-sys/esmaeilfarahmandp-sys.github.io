@@ -8,18 +8,44 @@
   <style>
     *{box-sizing:border-box}
     body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 75% 0%,#223956,#0c1928 64%);color:#f6ead9;font:1rem/1.9 Tahoma,Arial,sans-serif}
-    main{width:min(42rem,calc(100% - 2rem));margin:clamp(2rem,10vw,6rem) auto;padding:clamp(1rem,5vw,3rem);background:#142439;border:1px solid #9a7b51;border-radius:1rem}
+    main{width:min(64rem,calc(100% - 2rem));margin:clamp(2rem,10vw,6rem) auto;padding:clamp(1rem,5vw,3rem);background:#142439;border:1px solid #9a7b51;border-radius:1rem}
     h1{margin:.25rem 0;font-size:clamp(1.7rem,5vw,2.7rem);line-height:1.55}
     .badge{color:#f0d39a;margin:0}
     a{display:inline-flex;align-items:center;min-height:44px;color:#f0d39a;text-underline-offset:.2em}
     a:focus-visible{outline:2px solid #f0d39a;outline-offset:3px}
+    .intro{color:#c3d6e7;max-width:48rem}
+    .product{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:1.75rem 0 0}
+    .product b{color:#78e6d3;font:bold 1.65rem Arial,sans-serif}
+    .product svg{width:7.5rem;height:auto;color:#78e6d3}
+    h2{font-size:1.25rem;margin:1.6rem 0 .85rem}
+    .plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+    article{background:#0d1d30;border:1px solid #37526a;border-radius:.9rem;padding:1rem}
+    h3{margin:0 0 .5rem;font-size:1.07rem;color:#c3d6e7}
+    article strong{font-size:clamp(1.25rem,2.4vw,1.58rem);line-height:1.7;display:block}
+    article p{margin:.5rem 0 0;color:#c3d6e7;font-size:.95rem}
+    .year{border-color:#65d5bf;background:#103039}.year strong,.year p{color:#8bf1dc}
+    .note{border-top:1px solid #37526a;margin:1.5rem 0 0;padding-top:1rem;color:#f0d39a}
+    @media(max-width:940px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:530px){.plans{grid-template-columns:1fr}.product svg{width:5rem}}
   </style>
 </head>
 <body>
   <main>
     <p class="badge">ارسانه · به‌زودی</p>
     <h1>دانلود برنامه</h1>
-    <p>این بخش در حال آماده‌سازی است. هنوز فایل نصب یا پیوند خریدی منتشر نشده است.</p>
+    <div class="product"><b dir="ltr">QT Editoration</b>
+      <svg viewBox="0 0 126 44" aria-hidden="true"><path stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M3 19v6m8-11v16m8-22v28m8-18v8m8-13v18m8-27v36m8-24v12m8-9v6m8-13v20m8-26v32m8-22v12m8-16v20m8-14v8m8-11v14m8-9v4m8-6v8"/></svg>
+    </div>
+    <p class="intro">نسخهٔ ۱۳ برای ویندوز، برای پردازش صدا، رونویسی گفتار و مدیریت پرونده‌های صوتی</p>
+    <h2>قیمت‌های پیشنهادی مجوز QT به تومان</h2>
+    <section class="plans" aria-label="طرح‌های مجوز">
+      <article><h3>آزمایشی</h3><strong>رایگان</strong><p>۳۰ روز برای آشنایی با برنامه</p></article>
+      <article><h3>ماهانه</h3><strong>۴۹۰٬۰۰۰</strong><p>یک ماه تقویمی</p></article>
+      <article class="year"><h3>سالانه</h3><strong>۴٬۴۱۰٬۰۰۰</strong><p>۲۵٪ کمتر از ۱۲ پرداخت ماهانه</p></article>
+      <article><h3>دائمی نسخهٔ ۱۳</h3><strong>۹٬۸۰۰٬۰۰۰</strong><p>بدون تاریخ انقضا، فقط برای نسخهٔ ۱۳</p></article>
+    </section>
+    <p class="intro">این مبالغ برای مجوز نرم‌افزار پیشنهاد شده‌اند. هزینهٔ خدمات آنلاین شرکت‌های دیگر در آن‌ها محاسبه نشده است.</p>
+    <p class="note">دانلود و خرید هنوز فعال نیست. قیمت نهایی و امکانات هر طرح پیش از آغاز فروش اعلام می‌شود.</p>
     <a href="index.html">بازگشت به خانهٔ ارسانه</a>
   </main>
 </body>
